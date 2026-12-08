@@ -37,11 +37,14 @@ Toda tabela tem `academia_id`, e o próprio Postgres (Row Level Security) decide
 | Presença | todas | todas e registra | a própria e faz check-in | dos filhos |
 | Graduações | todas | todas e concede | a própria | dos filhos |
 | Financeiro | tudo | **nada** | o próprio | dos filhos |
+| Contato de emergência | vê e edita | vê | vê e edita o seu | dos filhos |
+| Ficha de saúde | vê | vê | preenche e consente | dos filhos |
 | Outra academia | **nada** | **nada** | **nada** | **nada** |
 
 Outras decisões:
 - Cartões nunca passam pelo nosso banco: só o id da cobrança no Asaas.
 - Alunos menores têm o consentimento do responsável registrado (LGPD, art. 14).
+- A ficha de saúde é dado sensível (LGPD, art. 11): só existe com consentimento específico, só o aluno ou responsável a preenche, e apagá-la revoga o consentimento.
 - Alterações em alunos, cobranças e graduações vão para a tabela `auditoria`.
 
 As regras são testadas em `supabase/tests/rls_test.sql`, que simula dono, professor, aluno, responsável e o dono de outra academia.
@@ -58,9 +61,17 @@ Para rodar os testes de segurança num Postgres vazio:
 DATABASE_URL=postgres://usuario:senha@localhost:5432/budora_teste pnpm db:test
 ```
 
+## Como o código evolui
+
+- **Nunca editamos uma migração que já foi aplicada.** Cada mudança no banco é um arquivo novo em `supabase/migrations`, com data no nome. Assim o histórico mostra como o sistema cresceu, e qualquer banco pode ser recriado do zero.
+- **Toda regra de acesso nova vem com teste** em `supabase/tests`. Se uma mudança futura abrir um buraco, o teste falha antes de chegar às academias.
+- **Dados com regras diferentes ficam em tabelas diferentes** (ex.: ficha de saúde separada do cadastro), o que permite endurecer ou afrouxar o acesso a um tipo de dado sem mexer nos outros.
+- **Regras de negócio ficam em `packages/`**, fora das telas, para o painel web e o app usarem a mesma lógica.
+
 ## Roteiro
 
 - [x] 1. Fundação do banco: tabelas, papéis e regras de segurança
+- [x] 1a. Contatos de emergência e ficha de saúde
 - [ ] 1b. Painel web (Next.js) com login e verificação em duas etapas
 - [ ] 2. Cadastros: academia, modalidades, turmas, alunos, responsáveis, planos
 - [ ] 3. Presença: check-in por QR code e chamada do professor
