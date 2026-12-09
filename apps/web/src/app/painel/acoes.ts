@@ -20,6 +20,7 @@ function criarSlug(nome: string) {
 const esquema = z.object({
   nome: z.string().trim().min(2, "Digite o nome da academia.").max(120),
   jiuJitsu: z.literal("on").optional(),
+  muayThai: z.literal("on").optional(),
 });
 
 export async function criarAcademia(_: EstadoAcademia, form: FormData): Promise<EstadoAcademia> {
@@ -40,6 +41,31 @@ export async function criarAcademia(_: EstadoAcademia, form: FormData): Promise<
   if (dados.data.jiuJitsu) {
     await supabase.rpc("criar_modelo_jiu_jitsu", { p_academia: academiaId });
   }
+  if (dados.data.muayThai) {
+    await supabase
+      .from("modalidades")
+      .insert({ academia_id: academiaId, nome: "Muay thai", tipo: "muay_thai", gradua: false });
+  }
 
+  revalidatePath("/painel");
+}
+
+/** Cria a modalidade muay thai sem graduação (a academia pode configurar os kruang depois). */
+export async function adicionarMuayThai() {
+  const supabase = await criarClienteServidor();
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) return;
+  const { data: vinculo } = await supabase
+    .from("membros")
+    .select("academia_id")
+    .eq("perfil_id", auth.user.id)
+    .eq("papel", "dono")
+    .limit(1)
+    .maybeSingle();
+  if (!vinculo) return;
+  // A RLS garante que só o dono consegue inserir
+  await supabase
+    .from("modalidades")
+    .insert({ academia_id: vinculo.academia_id, nome: "Muay thai", tipo: "muay_thai", gradua: false });
   revalidatePath("/painel");
 }

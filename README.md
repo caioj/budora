@@ -92,7 +92,8 @@ Fluxo de acesso: cadastro → confirmação por e-mail → configuração do app
 - [x] 1. Fundação do banco: tabelas, papéis e regras de segurança
 - [x] 1a. Contatos de emergência e ficha de saúde
 - [x] 1b. Painel web (Next.js) com login, verificação em duas etapas obrigatória e criação da academia
-- [ ] 2. Cadastros: academia, modalidades, turmas, alunos, responsáveis, planos
+- [x] 2a. Alunos: cadastro com modalidades, faixa, responsável legal e contatos de emergência; lista com filtros; ficha do aluno
+- [ ] 2b. Cadastros: turmas, professores e planos
 - [ ] 3. Presença: check-in por QR code e chamada do professor
 - [ ] 4. Graduação: histórico e lista de aptos
 - [ ] 5. Financeiro: mensalidades no Asaas e painel de adimplência
