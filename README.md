@@ -58,7 +58,7 @@ git clone https://github.com/caioj/budora.git
 cd budora
 npx supabase login                      # abre o navegador para autorizar
 npx supabase link --project-ref SEU_REF # pede a senha do banco
-npx supabase db push                    # aplica as migrações, em ordem
+npx supabase db push --remote           # aplica as migrações no projeto, em ordem
 ```
 
 `SEU_REF` é o código do projeto, que aparece na URL do painel do Supabase: `supabase.com/dashboard/project/SEU_REF`.
@@ -68,6 +68,15 @@ Para rodar os testes de segurança num Postgres vazio de teste (nunca no banco d
 ```bash
 DATABASE_URL=postgres://usuario:senha@localhost:5432/budora_teste pnpm db:test
 ```
+
+## Rodando o painel web
+
+1. Instale as dependências na raiz do projeto: `pnpm install` (se não tiver o pnpm: `npm install -g pnpm`).
+2. Copie `apps/web/.env.example` para `apps/web/.env.local` e preencha com a URL e a chave **publishable** do seu projeto (Supabase › Project Settings › API Keys). Nunca use a chave `secret` no front-end.
+3. No Supabase, em **Authentication › URL Configuration**, coloque `http://localhost:3000` como Site URL e adicione `http://localhost:3000/auth/confirmar` em Redirect URLs.
+4. Rode `pnpm dev:web` e abra http://localhost:3000.
+
+Fluxo de acesso: cadastro → confirmação por e-mail → configuração do app autenticador (2FA, obrigatória) → criação da academia → painel.
 
 ## Como o código evolui
 
@@ -80,7 +89,7 @@ DATABASE_URL=postgres://usuario:senha@localhost:5432/budora_teste pnpm db:test
 
 - [x] 1. Fundação do banco: tabelas, papéis e regras de segurança
 - [x] 1a. Contatos de emergência e ficha de saúde
-- [ ] 1b. Painel web (Next.js) com login e verificação em duas etapas
+- [x] 1b. Painel web (Next.js) com login, verificação em duas etapas obrigatória e criação da academia
 - [ ] 2. Cadastros: academia, modalidades, turmas, alunos, responsáveis, planos
 - [ ] 3. Presença: check-in por QR code e chamada do professor
 - [ ] 4. Graduação: histórico e lista de aptos

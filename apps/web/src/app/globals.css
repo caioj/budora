@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* Identidade visual da Budora */
+@theme {
+  --color-papel: #F3F2EF;
+  --color-tinta: #15161A;
+  --color-texto: #45474F;
+  --color-suave: #5B5D66;
+  --color-linha: #D9D8D3;
+  --color-vermelho: #C8283A;
+  --color-vermelho-escuro: #A11F2F;
+  --color-verde: #1A7F4E;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-titulo: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+}

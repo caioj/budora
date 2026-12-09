@@ -30,21 +30,21 @@ end $$;
 
 -- Dono A cria a academia e o modelo de jiu-jitsu
 select pg_temp.como('00000000-0000-0000-0000-0000000000d1');
-insert into public.perfis (id, nome) values ('00000000-0000-0000-0000-0000000000d1', 'Dono A');
+insert into public.perfis (id, nome) values ('00000000-0000-0000-0000-0000000000d1', 'Dono A') on conflict (id) do update set nome = excluded.nome;
 insert into ids select 'acadA', public.criar_academia('Academia A', 'academia-a');
 insert into ids select 'jjA', public.criar_modelo_jiu_jitsu((select valor from ids where chave='acadA'));
 reset role;
 
 -- Dono B cria a dele
 select pg_temp.como('00000000-0000-0000-0000-0000000000b1');
-insert into public.perfis (id, nome) values ('00000000-0000-0000-0000-0000000000b1', 'Dono B');
+insert into public.perfis (id, nome) values ('00000000-0000-0000-0000-0000000000b1', 'Dono B') on conflict (id) do update set nome = excluded.nome;
 insert into ids select 'acadB', public.criar_academia('Academia B', 'academia-b');
 reset role;
 
 -- Perfis dos demais (cada um cria o próprio)
-select pg_temp.como('00000000-0000-0000-0000-0000000000a2'); insert into public.perfis (id, nome) values (auth.uid(), 'Professor A'); reset role;
-select pg_temp.como('00000000-0000-0000-0000-0000000000a3'); insert into public.perfis (id, nome) values (auth.uid(), 'Aluno A');     reset role;
-select pg_temp.como('00000000-0000-0000-0000-0000000000a4'); insert into public.perfis (id, nome) values (auth.uid(), 'Mãe A');       reset role;
+select pg_temp.como('00000000-0000-0000-0000-0000000000a2'); insert into public.perfis (id, nome) values (auth.uid(), 'Professor A') on conflict (id) do update set nome = excluded.nome; reset role;
+select pg_temp.como('00000000-0000-0000-0000-0000000000a3'); insert into public.perfis (id, nome) values (auth.uid(), 'Aluno A') on conflict (id) do update set nome = excluded.nome;     reset role;
+select pg_temp.como('00000000-0000-0000-0000-0000000000a4'); insert into public.perfis (id, nome) values (auth.uid(), 'Mãe A') on conflict (id) do update set nome = excluded.nome;       reset role;
 
 -- Dono A monta a academia
 select pg_temp.como('00000000-0000-0000-0000-0000000000d1');

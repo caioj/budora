@@ -6,7 +6,8 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "lint": "turbo run lint",
-    "db:test": "bash scripts/testar-banco.sh"
+    "db:test": "bash scripts/testar-banco.sh",
+    "dev:web": "pnpm --filter @budora/web dev"
   },
   "devDependencies": {
     "turbo": "^2.0.0"

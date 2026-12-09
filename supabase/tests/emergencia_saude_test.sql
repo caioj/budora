@@ -26,16 +26,16 @@ end $$;
 
 -- Preparação
 select pg_temp.como('00000000-0000-0000-0000-0000000000d1');
-insert into public.perfis (id, nome) values (auth.uid(), 'Dono A');
+insert into public.perfis (id, nome) values (auth.uid(), 'Dono A') on conflict (id) do update set nome = excluded.nome;
 insert into ids select 'acadA', public.criar_academia('Academia A', 'academia-a');
 reset role;
 select pg_temp.como('00000000-0000-0000-0000-0000000000b1');
-insert into public.perfis (id, nome) values (auth.uid(), 'Dono B');
+insert into public.perfis (id, nome) values (auth.uid(), 'Dono B') on conflict (id) do update set nome = excluded.nome;
 select public.criar_academia('Academia B', 'academia-b');
 reset role;
-select pg_temp.como('00000000-0000-0000-0000-0000000000a2'); insert into public.perfis (id, nome) values (auth.uid(), 'Professor A'); reset role;
-select pg_temp.como('00000000-0000-0000-0000-0000000000a3'); insert into public.perfis (id, nome) values (auth.uid(), 'Aluno A');     reset role;
-select pg_temp.como('00000000-0000-0000-0000-0000000000a5'); insert into public.perfis (id, nome) values (auth.uid(), 'Outro aluno');  reset role;
+select pg_temp.como('00000000-0000-0000-0000-0000000000a2'); insert into public.perfis (id, nome) values (auth.uid(), 'Professor A') on conflict (id) do update set nome = excluded.nome; reset role;
+select pg_temp.como('00000000-0000-0000-0000-0000000000a3'); insert into public.perfis (id, nome) values (auth.uid(), 'Aluno A') on conflict (id) do update set nome = excluded.nome;     reset role;
+select pg_temp.como('00000000-0000-0000-0000-0000000000a5'); insert into public.perfis (id, nome) values (auth.uid(), 'Outro aluno') on conflict (id) do update set nome = excluded.nome;  reset role;
 
 select pg_temp.como('00000000-0000-0000-0000-0000000000d1');
 insert into public.membros (academia_id, perfil_id, papel)
