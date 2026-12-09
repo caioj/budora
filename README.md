@@ -1,5 +1,7 @@
 # Budora
 
+[![CI](https://github.com/caioj/budora/actions/workflows/ci.yml/badge.svg)](https://github.com/caioj/budora/actions/workflows/ci.yml)
+
 Sistema de gestão para academias de jiu-jitsu e muay thai: painel web para o dono, app para alunos e professores, graduação por faixas, presença e cobrança recorrente.
 
 Projeto fullstack em TypeScript, construído do zero.
