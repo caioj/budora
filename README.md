@@ -49,13 +49,21 @@ Outras decisões:
 
 As regras são testadas em `supabase/tests/rls_test.sql`, que simula dono, professor, aluno, responsável e o dono de outra academia.
 
-## Rodando o banco localmente
+## Aplicando o banco no Supabase
 
-1. Instale o [Supabase CLI](https://supabase.com/docs/guides/cli) e o Docker.
-2. Na raiz do projeto: `npx supabase init` (aceite as opções padrão) e depois `npx supabase start`.
-3. A migração em `supabase/migrations` é aplicada automaticamente.
+Pré-requisitos: [Node.js](https://nodejs.org) 20 ou mais novo e git.
 
-Para rodar os testes de segurança num Postgres vazio:
+```bash
+git clone https://github.com/caioj/budora.git
+cd budora
+npx supabase login                      # abre o navegador para autorizar
+npx supabase link --project-ref SEU_REF # pede a senha do banco
+npx supabase db push                    # aplica as migrações, em ordem
+```
+
+`SEU_REF` é o código do projeto, que aparece na URL do painel do Supabase: `supabase.com/dashboard/project/SEU_REF`.
+
+Para rodar os testes de segurança num Postgres vazio de teste (nunca no banco de produção):
 
 ```bash
 DATABASE_URL=postgres://usuario:senha@localhost:5432/budora_teste pnpm db:test
